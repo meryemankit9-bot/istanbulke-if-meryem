@@ -8,12 +8,15 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import netlify from "@netlify/vite-plugin-tanstack-start";
 
 // Netlify sets NETLIFY=true in its build environment. Only there do we swap the built-in
 // nitro (Cloudflare) server build for Netlify's official TanStack Start plugin; Lovable's
 // preview and publish keep the default setup untouched.
 const onNetlify = process.env["NETLIFY"] === "true";
+// Loaded only on Netlify: importing the plugin elsewhere breaks the Lovable dev server.
+const netlifyPlugins = onNetlify
+  ? [(await import("@netlify/vite-plugin-tanstack-start")).default()]
+  : [];
 
 export default defineConfig({
   tanstackStart: {
@@ -21,5 +24,5 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  ...(onNetlify ? { nitro: false as const, plugins: [netlify()] } : {}),
+  ...(onNetlify ? { nitro: false as const, plugins: netlifyPlugins } : {}),
 });
