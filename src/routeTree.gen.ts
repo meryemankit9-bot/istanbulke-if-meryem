@@ -10,33 +10,154 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as GirisRouteImport } from './routes/giris'
+import { Route as GorselKaynaklariRouteImport } from './routes/gorsel-kaynaklari'
+import { Route as IlcelerRouteImport } from './routes/ilceler'
+import { Route as LezzetlerRouteImport } from './routes/lezzetler'
+import { Route as LiderlikTablosuRouteImport } from './routes/liderlik-tablosu'
+import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as TarihiIstanbulRouteImport } from './routes/tarihi-istanbul'
+import { Route as UyeOlRouteImport } from './routes/uye-ol'
+import { Route as YarismaRouteImport } from './routes/yarisma'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GirisRoute = GirisRouteImport.update({
+  id: '/giris',
+  path: '/giris',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GorselKaynaklariRoute = GorselKaynaklariRouteImport.update({
+  id: '/gorsel-kaynaklari',
+  path: '/gorsel-kaynaklari',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IlcelerRoute = IlcelerRouteImport.update({
+  id: '/ilceler',
+  path: '/ilceler',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LezzetlerRoute = LezzetlerRouteImport.update({
+  id: '/lezzetler',
+  path: '/lezzetler',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LiderlikTablosuRoute = LiderlikTablosuRouteImport.update({
+  id: '/liderlik-tablosu',
+  path: '/liderlik-tablosu',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfilRoute = ProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TarihiIstanbulRoute = TarihiIstanbulRouteImport.update({
+  id: '/tarihi-istanbul',
+  path: '/tarihi-istanbul',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UyeOlRoute = UyeOlRouteImport.update({
+  id: '/uye-ol',
+  path: '/uye-ol',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const YarismaRoute = YarismaRouteImport.update({
+  id: '/yarisma',
+  path: '/yarisma',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/giris': typeof GirisRoute
+  '/gorsel-kaynaklari': typeof GorselKaynaklariRoute
+  '/ilceler': typeof IlcelerRoute
+  '/lezzetler': typeof LezzetlerRoute
+  '/liderlik-tablosu': typeof LiderlikTablosuRoute
+  '/profil': typeof ProfilRoute
+  '/tarihi-istanbul': typeof TarihiIstanbulRoute
+  '/uye-ol': typeof UyeOlRoute
+  '/yarisma': typeof YarismaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/giris': typeof GirisRoute
+  '/gorsel-kaynaklari': typeof GorselKaynaklariRoute
+  '/ilceler': typeof IlcelerRoute
+  '/lezzetler': typeof LezzetlerRoute
+  '/liderlik-tablosu': typeof LiderlikTablosuRoute
+  '/profil': typeof ProfilRoute
+  '/tarihi-istanbul': typeof TarihiIstanbulRoute
+  '/uye-ol': typeof UyeOlRoute
+  '/yarisma': typeof YarismaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/giris': typeof GirisRoute
+  '/gorsel-kaynaklari': typeof GorselKaynaklariRoute
+  '/ilceler': typeof IlcelerRoute
+  '/lezzetler': typeof LezzetlerRoute
+  '/liderlik-tablosu': typeof LiderlikTablosuRoute
+  '/profil': typeof ProfilRoute
+  '/tarihi-istanbul': typeof TarihiIstanbulRoute
+  '/uye-ol': typeof UyeOlRoute
+  '/yarisma': typeof YarismaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/giris'
+    | '/gorsel-kaynaklari'
+    | '/ilceler'
+    | '/lezzetler'
+    | '/liderlik-tablosu'
+    | '/profil'
+    | '/tarihi-istanbul'
+    | '/uye-ol'
+    | '/yarisma'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/giris'
+    | '/gorsel-kaynaklari'
+    | '/ilceler'
+    | '/lezzetler'
+    | '/liderlik-tablosu'
+    | '/profil'
+    | '/tarihi-istanbul'
+    | '/uye-ol'
+    | '/yarisma'
+  id:
+    | '__root__'
+    | '/'
+    | '/giris'
+    | '/gorsel-kaynaklari'
+    | '/ilceler'
+    | '/lezzetler'
+    | '/liderlik-tablosu'
+    | '/profil'
+    | '/tarihi-istanbul'
+    | '/uye-ol'
+    | '/yarisma'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  GirisRoute: typeof GirisRoute
+  GorselKaynaklariRoute: typeof GorselKaynaklariRoute
+  IlcelerRoute: typeof IlcelerRoute
+  LezzetlerRoute: typeof LezzetlerRoute
+  LiderlikTablosuRoute: typeof LiderlikTablosuRoute
+  ProfilRoute: typeof ProfilRoute
+  TarihiIstanbulRoute: typeof TarihiIstanbulRoute
+  UyeOlRoute: typeof UyeOlRoute
+  YarismaRoute: typeof YarismaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +169,83 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/giris': {
+      id: '/giris'
+      path: '/giris'
+      fullPath: '/giris'
+      preLoaderRoute: typeof GirisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gorsel-kaynaklari': {
+      id: '/gorsel-kaynaklari'
+      path: '/gorsel-kaynaklari'
+      fullPath: '/gorsel-kaynaklari'
+      preLoaderRoute: typeof GorselKaynaklariRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ilceler': {
+      id: '/ilceler'
+      path: '/ilceler'
+      fullPath: '/ilceler'
+      preLoaderRoute: typeof IlcelerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lezzetler': {
+      id: '/lezzetler'
+      path: '/lezzetler'
+      fullPath: '/lezzetler'
+      preLoaderRoute: typeof LezzetlerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/liderlik-tablosu': {
+      id: '/liderlik-tablosu'
+      path: '/liderlik-tablosu'
+      fullPath: '/liderlik-tablosu'
+      preLoaderRoute: typeof LiderlikTablosuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profil': {
+      id: '/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof ProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tarihi-istanbul': {
+      id: '/tarihi-istanbul'
+      path: '/tarihi-istanbul'
+      fullPath: '/tarihi-istanbul'
+      preLoaderRoute: typeof TarihiIstanbulRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/uye-ol': {
+      id: '/uye-ol'
+      path: '/uye-ol'
+      fullPath: '/uye-ol'
+      preLoaderRoute: typeof UyeOlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/yarisma': {
+      id: '/yarisma'
+      path: '/yarisma'
+      fullPath: '/yarisma'
+      preLoaderRoute: typeof YarismaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  GirisRoute: GirisRoute,
+  GorselKaynaklariRoute: GorselKaynaklariRoute,
+  IlcelerRoute: IlcelerRoute,
+  LezzetlerRoute: LezzetlerRoute,
+  LiderlikTablosuRoute: LiderlikTablosuRoute,
+  ProfilRoute: ProfilRoute,
+  TarihiIstanbulRoute: TarihiIstanbulRoute,
+  UyeOlRoute: UyeOlRoute,
+  YarismaRoute: YarismaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
